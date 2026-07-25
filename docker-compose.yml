@@ -1,0 +1,11 @@
+services:
+  pdf-translator:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DEEPL_API_KEY: ${DEEPL_API_KEY}
+      DEEPL_API_URL: ${DEEPL_API_URL:-https://api.deepl.com/v2/translate}
+    # Chromium is more prone to crashing under Docker's default 64MB /dev/shm.
+    shm_size: "1gb"
+    restart: unless-stopped
